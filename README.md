@@ -8,10 +8,10 @@ _ _ _ ____ ___ ____ ____ _  _ ____ ____ _  _ ____    ____ ____ _  _ ____ _  _ __
 
 <!-- logo: figlet -d .figlet -f cybermedium -w 120 "watermarks-remover" -->
 
-[![CI](https://github.com/guillaumemeyer/watermarks-remover/actions/workflows/ci.yml/badge.svg)](https://github.com/guillaumemeyer/watermarks-remover/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/guillaumemeyer/watermarks-remover)](https://github.com/guillaumemeyer/watermarks-remover/releases)
-[![Stars](https://img.shields.io/github/stars/guillaumemeyer/watermarks-remover)](https://github.com/guillaumemeyer/watermarks-remover/stargazers)
-[![Forks](https://img.shields.io/github/forks/guillaumemeyer/watermarks-remover)](https://github.com/guillaumemeyer/watermarks-remover/forks)
+[![CI](https://github.com/rajdeepkumar200/watermarks-remover/actions/workflows/ci.yml/badge.svg)](https://github.com/rajdeepkumar200/watermarks-remover/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/rajdeepkumar200/watermarks-remover)](https://github.com/rajdeepkumar200/watermarks-remover/releases)
+[![Stars](https://img.shields.io/github/stars/rajdeepkumar200/watermarks-remover)](https://github.com/rajdeepkumar200/watermarks-remover/stargazers)
+[![Forks](https://img.shields.io/github/forks/rajdeepkumar200/watermarks-remover)](https://github.com/rajdeepkumar200/watermarks-remover/forks)
 
 Agent skill + stdlib Python service to strip **multi-vendor AI provenance marks** from text and files — for privacy and hygiene on content **you own**. The skill is a thin client: it drives the machinery over HTTP, so the agent host needs no Python.
 
@@ -23,7 +23,7 @@ Agent skill + stdlib Python service to strip **multi-vendor AI provenance marks*
 
 Vendors / ecosystems (class-level): **Claude**, **Gemini / SynthID-Text**, **Mistral / Keyrings + TextOrca**, **OpenAI** provenance surfaces, **open-LLM** Kirchenbauer-style (green-list) and keyed-Gumbel / EXP (Aaronson) marks.
 
-**Latest release:** [v0.7.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.7.0)
+**Latest release:** [v0.7.1](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.7.1)
 
 Skill path: [`skills/remove-ai-marks/`](skills/remove-ai-marks/)  
 Service path: [`service/`](service/)  
@@ -172,7 +172,7 @@ The repository is also a Claude Code **plugin** and a single-plugin
 commands, no clone or script required:
 
 ```
-/plugin marketplace add guillaumemeyer/watermarks-remover
+/plugin marketplace add rajdeepkumar200/watermarks-remover
 /plugin install watermarks-remover@watermarks-remover
 ```
 
@@ -498,7 +498,7 @@ Published images (GHCR):
 
 | Image tag | Contents | Published? |
 | --- | --- | --- |
-| `ghcr.io/guillaumemeyer/watermarks-remover:<tag>` / `:latest` | Core HTTP service + all cleaners + exiftool / qpdf / c2patool | Yes |
+| `ghcr.io/rajdeepkumar200/watermarks-remover:<tag>` / `:latest` | Core HTTP service + all cleaners + exiftool / qpdf / c2patool | Yes |
 | `…:markllm-<tag>` / `:markllm-latest` | MarkLLM text-watermark harness (Apache-2.0 upstream) | Yes |
 | `…:markdiffusion-<tag>` / `:markdiffusion-latest` | MarkDiffusion image harness (Apache-2.0 upstream) | Yes |
 | `watermarks-remover-ctrlregen:local` | CtrlRegen pixel removal — **never published** (`noai-watermark` ships no LICENSE) | Local build only |
@@ -1299,7 +1299,7 @@ CI gating already exists (`audit_dir.py`'s SARIF export, see [Coverage matrix](#
 ```yaml
 # .pre-commit-config.yaml
 repos:
-  - repo: https://github.com/guillaumemeyer/watermarks-remover
+  - repo: https://github.com/rajdeepkumar200/watermarks-remover
     rev: v0.5.0   # pin to a tag/commit
     hooks:
       - id: watermarks-remover-check   # fails the commit if marks are found
@@ -1318,7 +1318,7 @@ make smoke                          # quick CLI smoke on fixtures
 
 ## Changelog
 
-### [v0.7.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.7.0) — `/clean` Layer B rewrite, watermark-stealing module, audio/video watermark removal, and benchmark/tooling breadth
+### [v0.7.0](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.7.0) — `/clean` Layer B rewrite, watermark-stealing module, audio/video watermark removal, and benchmark/tooling breadth
 
 v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service itself, driven by a configurable, benchmark-tuned strategy (`paraphrase@0.8,mlm@0.2`). Alongside it: a black-box watermark-stealing module, destructive audio and per-frame video watermark removal, a substantially richer rewrite benchmark, and a stack of hardening, security, and tooling fixes.
 
@@ -1369,7 +1369,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - CI fails when optional backend requirements can't resolve (#301); Docker image reports ffmpeg as usable and installs Ghostscript (#272); dependency bumps (cython #299, scipy #298, ruff #297, docker/setup-buildx-action #237).
 - Docs: Watermark Detectors section, ETH SRI "Probing SynthID" blog reference, Ecosystem policy (drop ClaudeWatermarks; require listed projects to use this repo) (#292).
 
-### [v0.6.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.6.0) — wider format coverage, Layer A hardening, plugin & hook distribution, and detection-guided rewriting
+### [v0.6.0](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.6.0) — wider format coverage, Layer A hardening, plugin & hook distribution, and detection-guided rewriting
 
 **Format & container coverage**
 
@@ -1397,7 +1397,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 
 **Distribution: plugin, hooks, and skill installs**
 
-- **The repository is now a Claude Code plugin and a single-plugin marketplace** (`.claude-plugin/plugin.json` + `marketplace.json`), so both skills install with `/plugin marketplace add guillaumemeyer/watermarks-remover` then `/plugin install watermarks-remover@watermarks-remover`, and update in place. `make plugin-validate` runs `claude plugin validate . --strict`; `tests/test_plugin_manifest.py` checks the manifests without the CLI
+- **The repository is now a Claude Code plugin and a single-plugin marketplace** (`.claude-plugin/plugin.json` + `marketplace.json`), so both skills install with `/plugin marketplace add rajdeepkumar200/watermarks-remover` then `/plugin install watermarks-remover@watermarks-remover`, and update in place. `make plugin-validate` runs `claude plugin validate . --strict`; `tests/test_plugin_manifest.py` checks the manifests without the CLI
 - **`install_skill.py` grew a `--target`** (`claude-code`, `claude-project`, `cowork`, `cursor`) and a `--skill` selector covering both shipped skills, plus `--list`, `--link`, and `CLAUDE_CONFIG_DIR`. The `cowork` target builds a reproducible upload bundle (`dist/<skill>.zip`, single top-level skill directory); every target validates against the Agent Skills packaging rules and the 30 MB upload limit. New `make` targets: `install-claude-code-skill`, `install-claude-code-text-skill`, `install-claude-project-skill`, `package-cowork-skill`, `package-cowork-text-skill`
 - **Deterministic auto-cleaning via a `PostToolUse` hook** (`hooks/hooks.json` + `service/scripts/hook_written_file.py`): after the agent writes a file the harness runs the hook whether or not the model cooperates. `check` (default) reports marks to the model; `clean` strips them in place and tells the model the file moved, swapping only on a real difference so clean files keep their mtime. Mode comes from the plugin's `hook_mode` setting or `WATERMARKS_HOOK_MODE`; detection reuses `audit_lib.scan_file` / `is_actionable`, so the hook, the pre-commit gate, and the CI SARIF export agree. A hook still cannot rewrite the assistant's chat message — no such hook point exists — so that path stays best-effort
 - **Pre-commit hook integration** for staged-file checking/cleaning (#138); lightweight Cursor text skill (#35); `clean-user-facing-text`'s description no longer names Cursor as the only host
@@ -1419,7 +1419,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 
 **CI / tooling / docs**
 
-- Ruff linting and formatting with CI enforcement (#103); add macOS to the test matrix (#152); add a CodeRabbit config for automated PR reviews (#222); CODEOWNERS for CODE_OF_CONDUCT/LICENSE and main-review owners; attribute copyright to Guillaume Meyer and contributors (#228)
+- Ruff linting and formatting with CI enforcement (#103); add macOS to the test matrix (#152); add a CodeRabbit config for automated PR reviews (#222); CODEOWNERS for CODE_OF_CONDUCT/LICENSE and main-review owners
 - Docs: voice-preserving rewrite guidance and protecting voice/accessibility choices; Ecosystem additions (ClaudeWatermarks, unmark-web) and a note discouraging look-alike names; arXiv 2402.14904 reference; Windows auto-start guide via Task Scheduler; portable base64 in curl examples; pin the vendored Cursor-skill text engine to the service copy (#96)
 
 ### Unreleased
@@ -1429,7 +1429,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - Pre-commit clean hook (`watermarks-remover-clean` / `clean_staged.py`): use content digests (`SHA-256`) and active action detection so clean files on disk are recognized without demanding infinite re-staging (#173)
 - **OOXML container preservation**: keep `<AppVersion>` intact in `docProps/app.xml` during DOCX, XLSX, and PPTX metadata cleaning to satisfy ECMA-376 schema constraints and avoid Microsoft Word/Office "unreadable content" errors (#283)
 
-### [v0.5.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.5.0) — service & Docker distribution, HTTP API, and verification harnesses
+### [v0.5.0](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.5.0) — service & Docker distribution, HTTP API, and verification harnesses
 
 **Service / Docker distribution**
 
@@ -1481,7 +1481,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - **Windows**: PowerShell ports of the setup bootstraps (#40)
 - **Docs**: add stars/forks shields and drop star-history chart; add MarkLLM to README references; pull request template; plan for Docker CLI + API deployment
 
-### [v0.4.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.4.0) — pixel removal, finding confidence, Windows & false-positive fixes
+### [v0.4.0](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.4.0) — pixel removal, finding confidence, Windows & false-positive fixes
 
 **Optional CtrlRegen pixel removal (external backend)**
 
@@ -1514,7 +1514,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - Dependabot config + security-path CODEOWNERS; bump scipy/numpy/opencv-python/scikit-learn/pywavelets and the base image to Python 3.14-slim
 - Mock-based CtrlRegen tests (no torch in CI)
 
-### [v0.3.2](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.3.2) — security hardening (safe writes, HTTP client, CI supply chain)
+### [v0.3.2](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.3.2) — security hardening (safe writes, HTTP client, CI supply chain)
 
 - **Safe, atomic output writes**: every cleaner now writes via temp-file + atomic rename (`safe_write_bytes` / `safe_write_text`), refuses symlinked destinations, and creates `.bak` backups through the same safe path — pre-placed symlinks (e.g. in `/tmp` or download dirs) can no longer redirect a clean write onto an arbitrary file
 - **`rewrite_text.py` HTTP client hardening**: redirects are refused outright, so an API key in the `Authorization` header can never be re-sent to an unvalidated host; non-loopback endpoints are **denied by default** (opt in with `--allow-remote` or `WATERMARKS_REWRITE_ALLOW_REMOTE=1`); only http(s) schemes are accepted; `--api-key` was removed — keys are env-only via `WATERMARKS_REWRITE_API_KEY`
@@ -1523,7 +1523,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - **Scorer deps**: Pillow bumped 10.4.0 → 12.3.0 (24 known CVEs); API usage verified against the pinned upstream commit
 - Tests: 18 new security regression tests (60 total, all passing)
 
-### [v0.3.1](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.3.1) — stronger Layer B statistical-watermark rewrite
+### [v0.3.1](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.3.1) — stronger Layer B statistical-watermark rewrite
 
 - `rewrite_text.py` default paraphrase now performs an explicit **word-choice + syntax** attack (clause order, connectors, transition words, sentence boundaries, function words) rather than a generic rewrite
 - New `--tactic humanize`: zero-shot "write like a human" pass targeting formulaic AI-style phrasing
@@ -1535,7 +1535,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - Residual-risk reporting now distinguishes short/highly predictable text (lower risk) from long, high-entropy prose (higher risk)
 - Docs updated in `SKILL.md`, `removal-matrix.md`, and `vendor-notes.md`; tests cover new prompts, divergence scoring, and candidate selection
 
-### [v0.3.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.3.0) — optional SynthID pixel scoring
+### [v0.3.0](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.3.0) — optional SynthID pixel scoring
 
 - Optional pixel-domain SynthID scorer via an external [`aloshdenny/reverse-SynthID`](https://github.com/aloshdenny/reverse-SynthID) checkout (`score_synthid.py`); surfaced in `inspect_image.py` / `clean_image.py` with `REVERSE_SYNTHID_DIR` or `--synthid-dir`
 - `setup_synthid.sh` bootstrap (scorer-only dependencies; `--full` installs upstream requirements); `Dockerfile.synthid` plus `make docker-synthid-build` / `docker-synthid-help`
@@ -1543,13 +1543,13 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - Tests for the scorer adapter, CLI unavailable path, JSON parsing, and runtime errors
 - Docs: detection/scoring only (no pixel removal); upstream code is not bundled and remains under its non-commercial Research License
 
-### [v0.2.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.2.0) — c2patool false-positive fix
+### [v0.2.0](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.2.0) — c2patool false-positive fix
 
 - `image_meta.py`: `has_manifest` no longer flags `Error: No claim found` / `No JUMBF data found` as a manifest (operator-precedence bug: the negative markers now veto every positive branch)
 - New `tests/test_c2patool_report.py` (4 cases: no claim, no JUMBF, genuine manifest, tool absent)
 - Docs: fixed `c2patool` links (repo moved to `contentauth/c2pa-rs`); added a disclaimer on the quality cost of text-watermark removal
 
-### [v0.1.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.1.0) — packaging polish + provenance honesty
+### [v0.1.0](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.1.0) — packaging polish + provenance honesty
 
 - `Makefile` (`test` / `smoke` / `install-skill`) and `pytest.ini`
 - Fixture samples for Markdown, HTML, SVG; PDF degraded-clean test
@@ -1558,7 +1558,7 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - Reference: Institute of AI PM C2PA/SynthID guide
 - Soft-binding and pixel/audio/video watermarks explicitly out of scope in skill/matrix/ethics
 
-### [v0.0.1](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.0.1) — initial multi-vendor release
+### [v0.0.1](https://github.com/rajdeepkumar200/watermarks-remover/releases/tag/v0.0.1) — initial multi-vendor release
 
 - Agent skill `remove-ai-marks` (replaces Claude-only `remove-claude-marks`)
 - **Layer A:** invisible Unicode / bidi / tag chars / space homoglyphs (`inspect_text` / `clean_text`)
