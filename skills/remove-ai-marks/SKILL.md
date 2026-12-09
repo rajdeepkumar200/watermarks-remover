@@ -6,8 +6,7 @@ description: >
   metadata on PNG/JPEG/WebP/SVG/PDF/DOCX/ODT/HTML/MD/TEX. Covers Claude, Gemini/SynthID-class,
   Mistral/Keyrings, OpenAI provenance, and open-LLM sampling marks. Use when the user asks to strip
   watermarks, remove C2PA/Content Credentials, clean AI metadata, remove invisible
-  Unicode, anti-detect clean AI output, or runs /remove-ai-marks (aliases:
-  /remove-claude-marks).
+  Unicode, anti-detect clean AI output, or runs /remove-ai-marks.
 ---
 
 # Remove AI marks
